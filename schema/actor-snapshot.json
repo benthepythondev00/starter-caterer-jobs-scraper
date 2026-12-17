@@ -1,0 +1,49 @@
+{
+  "actor": {
+    "id": "IrQYZoSv7qo0UTu2E",
+    "fullName": "benthepythondev/caterer-jobs-scraper",
+    "title": "Caterer Jobs Scraper - UK Hospitality Hiring",
+    "url": "https://apify.com/benthepythondev/caterer-jobs-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 4e-05,
+      "DIAMOND": 4e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.003,
+      "BRONZE": 0.0027,
+      "SILVER": 0.00255,
+      "GOLD": 0.0024,
+      "PLATINUM": 0.0024,
+      "DIAMOND": 0.0024
+    }
+  },
+  "storeOffer": "from $2.40 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "sampleRun": {
+    "runId": "Dxr0MrGoq0U58RNgf",
+    "datasetId": "LZrQUcXikdBYuZeiZ",
+    "input": {
+      "searchUrls": [
+        "https://www.caterer.com/jobs/chef/in-london"
+      ],
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T09:29:34.375Z",
+    "finishedAt": "2026-12-17T09:29:39.348Z",
+    "status": "SUCCEEDED",
+    "buildId": "yfbHl5ddEkzLH3yM6",
+    "buildNumber": "1.0.2",
+    "rows": 3
+  },
+  "verifiedAt": "2026-12-17"
+}

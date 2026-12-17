@@ -1,0 +1,67 @@
+{
+  "title": "Caterer Jobs Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchUrls": {
+      "title": "Caterer.com search URLs",
+      "type": "array",
+      "description": "Paste Caterer.com search-results URLs. Filter on the site, then copy the URL. Leave empty to use keyword + location below.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.caterer.com/jobs/chef/in-london"
+      ],
+      "maxItems": 10,
+      "default": [
+        "https://www.caterer.com/jobs/chef/in-london"
+      ]
+    },
+    "keyword": {
+      "title": "Keyword / job title",
+      "type": "string",
+      "description": "Job title or keyword to search (used if no search URLs given), e.g. 'chef'.",
+      "editor": "textfield"
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "description": "Optional city/region to combine with the keyword, e.g. 'London'.",
+      "editor": "textfield"
+    },
+    "domain": {
+      "title": "Domain",
+      "type": "string",
+      "description": "Caterer.com domain for keyword searches.",
+      "editor": "textfield",
+      "default": "www.caterer.com",
+      "prefill": "www.caterer.com"
+    },
+    "useResidentialProxy": {
+      "title": "Use residential proxy",
+      "type": "boolean",
+      "description": "Use Apify Residential proxy as a fallback when Caterer.com times out on datacenter IPs. Recommended for reliable Apify runs.",
+      "default": true,
+      "prefill": true,
+      "editor": "checkbox"
+    },
+    "proxyCountry": {
+      "title": "Proxy country",
+      "type": "string",
+      "description": "Residential proxy country for fallback requests. Use GB for caterer.com.",
+      "editor": "textfield",
+      "default": "GB",
+      "prefill": "GB"
+    },
+    "maxResults": {
+      "title": "Max results per search",
+      "type": "integer",
+      "description": "Maximum number of jobs to return per search URL/keyword.",
+      "default": 50,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 2000,
+      "editor": "number"
+    }
+  },
+  "required": []
+}

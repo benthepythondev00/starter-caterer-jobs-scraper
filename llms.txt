@@ -1,0 +1,53 @@
+# Caterer Jobs Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Caterer Jobs Scraper Apify Actor. Exports Caterer.com UK hospitality job listings as structured JSON with job_id, title, company, location, url, posted, work_from_home, salary, company_logo, search plus derived job_key, job_url_host, search_keyword, search_location, posted_age_days, salary_min, salary_max, salary_period, salary_is_range, postcode, postcode_district, has_company_logo, logo_host and run totals. Live sample run returned 3 rows on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/caterer-jobs-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~caterer-jobs-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.003 per result ($3.00 per 1,000 results); Bronze $0.0027; Silver $0.00255; Gold, Platinum and Diamond $0.0024 ($2.40 per 1,000 from the Store page)
+- Limits: searchUrls takes up to 10 Caterer.com search URLs; maxResults is per search URL or keyword search, 1 to 2000 (schema default 50, prefill 25, CLI default 3); keyword with location adds one more search
+- Source: requests public Caterer.com search-result pages over HTTP with an optional Apify Residential GB proxy fallback, parses server-rendered data-at="job-item" cards, follows up to 30 pages per search and deduplicates on job_id or url; no Caterer.com login, API key, cookies or browser
+- Behavior: results stay in Caterer.com order; maxResults applies per search; a zero-match run saves one no_results sentinel row that the starter filters out; failed requests log a warning and can return fewer rows or zero rows
+- Output: job_id, title, company, location, url, posted, work_from_home, salary, company_logo, search
+- Derived fields: job_key, job_url_host, search_keyword, search_location, posted_age_days, salary_min, salary_max, salary_period, salary_is_range, postcode, postcode_district, has_company_logo, logo_host, records_returned, unique_job_ids, unique_companies, unique_locations, remote_count, salary_listed_count, salary_parsed_count, company_logo_count, posted_age_known_count, search_count
+- Last verified: 2026-12-17 against live actor IrQYZoSv7qo0UTu2E, build 1.0.2 (yfbHl5ddEkzLH3yM6), live run Dxr0MrGoq0U58RNgf (dataset LZrQUcXikdBYuZeiZ)
+
+## Files
+
+- python/caterer_jobs_cli.py: Python 3.9+ CLI, zero dependencies
+- node/caterer_jobs_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run Dxr0MrGoq0U58RNgf on 2026-12-17
+- skills/caterer-jobs-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, source behavior and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"searchUrls":["https://www.caterer.com/jobs/chef/in-london"],"maxResults":3}
+
+## Output fields
+
+job_id, title, company, location, url, posted, work_from_home, salary, company_logo, search. The starter adds job_key, job_url_host, search_keyword, search_location, posted_age_days, salary_min, salary_max, salary_period, salary_is_range, postcode, postcode_district, has_company_logo, logo_host, records_returned, unique_job_ids, unique_companies, unique_locations, remote_count, salary_listed_count, salary_parsed_count, company_logo_count, posted_age_known_count and search_count.
+
+## Example commands
+
+python3 python/caterer_jobs_cli.py --url https://www.caterer.com/jobs/chef/in-london --max-results 3 --output jobs.json --csv jobs.csv
+node node/caterer_jobs_cli.mjs --keyword "restaurant manager" --location Manchester --max-results 10 --output jobs.json --csv jobs.csv
+python3 python/caterer_jobs_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + searches * maxResults * $0.003 and requests memory=512, where searches is the number of supplied searchUrls (capped at 10) plus one when keyword is given. With the default input (one search, 3 results) the worst-case cap is $0.00905; maxResults=20 caps at $0.06005; maxResults=2000 caps at $6.00005; two search URLs with maxResults=3 cap at $0.01805. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+Caterer.com is operated by The Stepstone Group UK Limited. Its robots.txt (https://www.caterer.com/robots.txt, last updated 2026-08-06) allows /jobs/ and /job/ paths with query restrictions, and its Terms and Conditions (https://www.caterer.com/terms-and-conditions, effective 2026-11-20) restrict copying or distributing site material beyond individual job seeking. Keep source attribution, search URL and observation time with reused rows, do not use the output for spam or unsolicited outreach, and check current Caterer.com terms before redistributing listings. The Actor reads public search pages without signing in or bypassing access controls.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/caterer-jobs-scraper. Data source: https://www.caterer.com/jobs/chef/in-london. Independent MIT-licensed starter, not an official Caterer.com, StepStone Group or Apify product.
